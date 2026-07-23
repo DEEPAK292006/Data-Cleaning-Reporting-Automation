@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Cleaning & Quality Report</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --accent-blue: #3b82f6;
+            --accent-green: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-red: #ef4444;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            padding: 30px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid var(--border-color);
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 {
+            margin: 0 0 6px 0;
+            font-size: 24px;
+            color: #ffffff;
+        }
+        .subtext {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin: 0;
+        }
+        .grid-kpi {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .kpi-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.2s ease;
+        }
+        .kpi-card:hover {
+            transform: translateY(-3px);
+        }
+        .kpi-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .kpi-val {
+            font-size: 28px;
+            font-weight: 700;
+        }
+        .kpi-val.blue { color: var(--accent-blue); }
+        .kpi-val.green { color: var(--accent-green); }
+        .kpi-val.amber { color: var(--accent-amber); }
+        .kpi-val.red { color: var(--accent-red); }
+        
+        .section-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        th {
+            background-color: #0f172a;
+            color: var(--text-muted);
+            text-align: left;
+            padding: 12px;
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-color);
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-action {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        .count-pill {
+            background: #334155;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        .initial-pill { color: #fca5a5; }
+        .final-pill { color: #86efac; }
+        .status-clean {
+            color: #34d399;
+            font-weight: 600;
+        }
+        .status-ok {
+            color: #94a3b8;
+        }
+        .footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <h1>⚡ Data Cleaning & Reporting Audit Summary</h1>
+                <p class="subtext">Automated Data Quality Audit Generated on July 23, 2026 - 08:02:27</p>
+            </div>
+            <div>
+                <span class="badge" style="background: rgba(16, 185, 129, 0.2); color: #34d399; font-size: 14px; padding: 8px 16px;">
+                    Quality Score: 100%
+                </span>
+            </div>
+        </div>
+
+        <div class="grid-kpi">
+            <div class="kpi-card">
+                <div class="kpi-label">Initial Records</div>
+                <div class="kpi-val blue">180</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Cleaned Records</div>
+                <div class="kpi-val green">157</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Duplicates Fixed</div>
+                <div class="kpi-val amber">23</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Nulls Processed</div>
+                <div class="kpi-val red">167</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Quality Uplift</div>
+                <div class="kpi-val green">+15%</div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <div class="section-title">🔍 Column-Level Data Quality Breakdown</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Column Name</th>
+                        <th>Initial Missing Values</th>
+                        <th>Cleaned Missing Values</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+            <tr>
+                <td><strong>Transaction ID</strong></td>
+                <td><span class="count-pill initial-pill">0</span></td>
+                <td><span class="count-pill final-pill">0</span></td>
+                <td><span class="status-ok">Clean</span></td>
+            </tr>
+            
+            <tr>
+                <td><strong>Date</strong></td>
+                <td><span class="count-pill initial-pill">24</span></td>
+                <td><span class="count-pill final-pill">0</span></td>
+                <td><span class="status-clean">Fixed</span></td>
+            </tr>
+            
+            <tr>
+                <td><strong>Product Name</strong></td>
+                <td><span class="count-pill initial-pill">0</span></td>
+                <td><span class="count-pill final-pill">0</span></td>
+                <td><span class="status-ok">Clean</span></td>
+            </tr>
+            
+            <tr>
+                <td><strong>Category</strong></td>
+                <td><span class="count-pill initial-pill">43</span></td>
+                <td><span class="count-pill final-pill">0</span></td>
+                <td><span class="status-clean">Fixed</span></td>
+            </tr>
+            
+            <tr>
+                <td><strong>Region</strong></td>
+                <td><span class="count-pill initial-pill">42</span></td>
+                <td><span class="count-pill final-pill">0</span></td>
+                <td><span class="status-clean">Fixed</span></td>
+            </tr>
+            
+            <tr>
+                <td><strong>Quantity</strong></td>
+                <td><span class="count-pill initial-pill">12</span></td>
+                <td><span class="count-pill final-pill">0</span></td>
+                <td><span class="status-clean">Fixed</span></td>
+            </tr>
+            
+            <tr>
+                <td><strong>Unit Price</strong></td>
+                <td><span class="count-pill initial-pill">21</span></td>
+                <td><span class="count-pill final-pill">0</span></td>
+                <td><span class="status-clean">Fixed</span></td>
+            </tr>
+            
+            <tr>
+                <td><strong>Customer Rating</strong></td>
+                <td><span class="count-pill initial-pill">25</span></td>
+                <td><span class="count-pill final-pill">0</span></td>
+                <td><span class="status-clean">Fixed</span></td>
+            </tr>
+            
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section-card">
+            <div class="section-title">📋 Automated Transformation Audit Trail</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>Transformation Details</th>
+                        <th>Records Affected</th>
+                        <th>Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+            <tr>
+                <td><span class="badge badge-action">Sanitize Null Placeholders</span></td>
+                <td>Converted 10 placeholder strings (e.g. 'N/A', 'null') to standard NaN</td>
+                <td><span class="count-pill">10</span></td>
+                <td style="color:#64748b; font-size:12px;">2026-07-23 08:02:26</td>
+            </tr>
+            
+            <tr>
+                <td><span class="badge badge-action">Deduplication</span></td>
+                <td>Removed 23 duplicate rows (keep='first')</td>
+                <td><span class="count-pill">23</span></td>
+                <td style="color:#64748b; font-size:12px;">2026-07-23 08:02:26</td>
+            </tr>
+            
+            <tr>
+                <td><span class="badge badge-action">String Standardization</span></td>
+                <td>Standardized text casing (title) & stripped whitespace on columns: ['Transaction ID', 'Date', 'Product Name', 'Category', 'Region', 'Quantity', 'Unit Price', 'Customer Rating']</td>
+                <td><span class="count-pill">1102</span></td>
+                <td style="color:#64748b; font-size:12px;">2026-07-23 08:02:26</td>
+            </tr>
+            
+            <tr>
+                <td><span class="badge badge-action">Numeric Casting</span></td>
+                <td>Converted column 'Quantity' to numeric data type</td>
+                <td><span class="count-pill">146</span></td>
+                <td style="color:#64748b; font-size:12px;">2026-07-23 08:02:26</td>
+            </tr>
+            
+            <tr>
+                <td><span class="badge badge-action">Numeric Casting</span></td>
+                <td>Converted column 'Unit Price' to numeric data type</td>
+                <td><span class="count-pill">139</span></td>
+                <td style="color:#64748b; font-size:12px;">2026-07-23 08:02:26</td>
+            </tr>
+            
+            <tr>
+                <td><span class="badge badge-action">Numeric Casting</span></td>
+                <td>Converted column 'Customer Rating' to numeric data type</td>
+                <td><span class="count-pill">138</span></td>
+                <td style="color:#64748b; font-size:12px;">2026-07-23 08:02:26</td>
+            </tr>
+            
+            <tr>
+                <td><span class="badge badge-action">Date Standardization</span></td>
+                <td>Converted column 'Date' to '%Y-%m-%d'. Flagged 0 invalid dates as NaN.</td>
+                <td><span class="count-pill">157</span></td>
+                <td style="color:#64748b; font-size:12px;">2026-07-23 08:02:26</td>
+            </tr>
+            
+            <tr>
+                <td><span class="badge badge-action">Domain Boundary Fix</span></td>
+                <td>Corrected 8 values in 'Quantity' below min bound 0 using absolute value</td>
+                <td><span class="count-pill">8</span></td>
+                <td style="color:#64748b; font-size:12px;">2026-07-23 08:02:26</td>
+            </tr>
+            
+            <tr>
+                <td><span class="badge badge-action">Domain Boundary Fix</span></td>
+                <td>Corrected 5 values in 'Unit Price' below min bound 0 using absolute value</td>
+                <td><span class="count-pill">5</span></td>
+                <td style="color:#64748b; font-size:12px;">2026-07-23 08:02:26</td>
+            </tr>
+            
+            <tr>
+                <td><span class="badge badge-action">Missing Value Imputation</span></td>
+                <td>Imputed 11 missing values in 'Quantity' using median (11.0)</td>
+                <td><span class="count-pill">11</span></td>
+                <td style="color:#64748b; font-size:12px;">2026-07-23 08:02:26</td>
+            </tr>
+            
+            <tr>
+                <td><span class="badge badge-action">Missing Value Imputation</span></td>
+                <td>Imputed 18 missing values in 'Unit Price' using median (150.0)</td>
+                <td><span class="count-pill">18</span></td>
+                <td style="color:#64748b; font-size:12px;">2026-07-23 08:02:26</td>
+            </tr>
+            
+            <tr>
+                <td><span class="badge badge-action">Missing Value Imputation</span></td>
+                <td>Imputed 19 missing values in 'Customer Rating' using median (3.0)</td>
+                <td><span class="count-pill">19</span></td>
+                <td style="color:#64748b; font-size:12px;">2026-07-23 08:02:26</td>
+            </tr>
+            
+            <tr>
+                <td><span class="badge badge-action">Missing Value Imputation</span></td>
+                <td>Imputed 31 missing values in 'Date' with '2023-01-15'</td>
+                <td><span class="count-pill">31</span></td>
+                <td style="color:#64748b; font-size:12px;">2026-07-23 08:02:26</td>
+            </tr>
+            
+            <tr>
+                <td><span class="badge badge-action">Missing Value Imputation</span></td>
+                <td>Imputed 38 missing values in 'Category' with 'Electronics'</td>
+                <td><span class="count-pill">38</span></td>
+                <td style="color:#64748b; font-size:12px;">2026-07-23 08:02:26</td>
+            </tr>
+            
+            <tr>
+                <td><span class="badge badge-action">Missing Value Imputation</span></td>
+                <td>Imputed 37 missing values in 'Region' with 'North'</td>
+                <td><span class="count-pill">37</span></td>
+                <td style="color:#64748b; font-size:12px;">2026-07-23 08:02:26</td>
+            </tr>
+            
+            <tr>
+                <td><span class="badge badge-action">String Standardization</span></td>
+                <td>Standardized text casing (title) & stripped whitespace on columns: ['Transaction ID', 'Date', 'Product Name', 'Category', 'Region']</td>
+                <td><span class="count-pill">785</span></td>
+                <td style="color:#64748b; font-size:12px;">2026-07-23 08:02:26</td>
+            </tr>
+            
+            <tr>
+                <td><span class="badge badge-action">Numeric Casting</span></td>
+                <td>Converted column 'Quantity' to numeric data type</td>
+                <td><span class="count-pill">157</span></td>
+                <td style="color:#64748b; font-size:12px;">2026-07-23 08:02:26</td>
+            </tr>
+            
+            <tr>
+                <td><span class="badge badge-action">Numeric Casting</span></td>
+                <td>Converted column 'Unit Price' to numeric data type</td>
+                <td><span class="count-pill">157</span></td>
+                <td style="color:#64748b; font-size:12px;">2026-07-23 08:02:26</td>
+            </tr>
+            
+            <tr>
+                <td><span class="badge badge-action">Numeric Casting</span></td>
+                <td>Converted column 'Customer Rating' to numeric data type</td>
+                <td><span class="count-pill">157</span></td>
+                <td style="color:#64748b; font-size:12px;">2026-07-23 08:02:26</td>
+            </tr>
+            
+            <tr>
+                <td><span class="badge badge-action">Date Standardization</span></td>
+                <td>Converted column 'Date' to '%Y-%m-%d'. Flagged 0 invalid dates as NaN.</td>
+                <td><span class="count-pill">157</span></td>
+                <td style="color:#64748b; font-size:12px;">2026-07-23 08:02:26</td>
+            </tr>
+            
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            <p>Data Cleaning & Reporting Automation System | Generated with Python & OpenPyXL Automation Engine</p>
+        </div>
+    </div>
+</body>
+</html>

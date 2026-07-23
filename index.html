@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Cleaning & Reporting Automation Suite</title>
+    <!-- Modern Typography: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- PapaParse for Browser CSV Parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Top Navigation Bar -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <div>
+                    <h1 class="logo-title">AutoClean & Report</h1>
+                    <p class="logo-subtitle">Enterprise Data Preprocessing & Executive Reporting Automation</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="health-badge" id="globalHealthBadge">
+                    <span class="health-label">Health Score</span>
+                    <span class="health-value" id="headerScoreVal">--%</span>
+                </div>
+                <button class="btn btn-secondary" id="btnRunPythonCli">
+                    <i class="fa-solid fa-terminal"></i> Python Pipeline Sync
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Layout -->
+        <main class="dashboard-grid">
+            
+            <!-- Sidebar / Control Panel -->
+            <aside class="sidebar-panel glass-card">
+                <div class="panel-section-title">
+                    <i class="fa-solid fa-file-import"></i> Data Source
+                </div>
+                
+                <!-- Drag & Drop File Upload -->
+                <div class="upload-dropzone" id="dropzone">
+                    <input type="file" id="fileInput" accept=".csv, .txt" hidden>
+                    <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                    <p class="upload-text"><strong>Drag & Drop CSV File</strong></p>
+                    <p class="upload-subtext">or click to browse from device</p>
+                </div>
+
+                <!-- Preset Dirty Datasets for Instant Demo -->
+                <div class="preset-data-group">
+                    <p class="preset-label">Or Quick-Load Demo Datasets:</p>
+                    <div class="preset-buttons">
+                        <button class="btn-preset active" id="btnLoadSales">
+                            <i class="fa-solid fa-chart-line"></i> Dirty Sales Data
+                        </button>
+                        <button class="btn-preset" id="btnLoadCustomers">
+                            <i class="fa-solid fa-users"></i> Customer Profiles
+                        </button>
+                        <button class="btn-preset" id="btnLoadInventory">
+                            <i class="fa-solid fa-boxes-stacked"></i> Inventory Audit
+                        </button>
+                    </div>
+                </div>
+
+                <hr class="divider">
+
+                <div class="panel-section-title">
+                    <i class="fa-solid fa-sliders"></i> Cleaning Configuration
+                </div>
+
+                <div class="config-controls">
+                    <!-- Config Item 1: Null Handling -->
+                    <div class="control-group">
+                        <label class="control-label" for="nullStrategy">
+                            <i class="fa-solid fa-circle-question"></i> Missing Values (NaN)
+                        </label>
+                        <select id="nullStrategy" class="form-select">
+                            <option value="auto" selected>Auto Smart Impute (Median/Mode)</option>
+                            <option value="mean">Impute Numeric with Mean</option>
+                            <option value="median">Impute Numeric with Median</option>
+                            <option value="zero">Fill Numeric with Zero (0)</option>
+                            <option value="drop">Drop Rows with Missing Values</option>
+                        </select>
+                    </div>
+
+                    <!-- Config Item 2: Deduplication -->
+                    <div class="control-group">
+                        <div class="toggle-row">
+                            <span><i class="fa-solid fa-copy"></i> Remove Duplicates</span>
+                            <label class="switch">
+                                <input type="checkbox" id="toggleDedupe" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Config Item 3: String Formatting -->
+                    <div class="control-group">
+                        <label class="control-label" for="caseStyle">
+                            <i class="fa-solid fa-font"></i> Text Normalization
+                        </label>
+                        <select id="caseStyle" class="form-select">
+                            <option value="title" selected>Title Case (e.g. John Doe)</option>
+                            <option value="upper">UPPERCASE (e.g. JOHN DOE)</option>
+                            <option value="lower">lowercase (e.g. john doe)</option>
+                            <option value="none">Preserve Original Casing</option>
+                        </select>
+                    </div>
+
+                    <!-- Config Item 4: Date Standardization -->
+                    <div class="control-group">
+                        <div class="toggle-row">
+                            <span><i class="fa-regular fa-calendar-check"></i> ISO Dates (YYYY-MM-DD)</span>
+                            <label class="switch">
+                                <input type="checkbox" id="toggleDateISO" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Config Item 5: Numerical Boundary -->
+                    <div class="control-group">
+                        <div class="toggle-row">
+                            <span><i class="fa-solid fa-shield-halved"></i> Fix Negative Bounds</span>
+                            <label class="switch">
+                                <input type="checkbox" id="toggleBounds" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-block mt-4" id="btnExecuteClean">
+                    <i class="fa-solid fa-play"></i> Execute Auto-Clean
+                </button>
+            </aside>
+
+            <!-- Center/Right Dashboard Workspace -->
+            <section class="main-workspace">
+
+                <!-- Top KPI Stat Cards -->
+                <div class="kpi-cards-grid">
+                    <div class="stat-card glass-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Initial Records</span>
+                            <i class="fa-solid fa-database stat-icon blue"></i>
+                        </div>
+                        <div class="stat-value" id="kpiRawRows">0</div>
+                        <div class="stat-subtext" id="kpiRawSub">Loaded dataset rows</div>
+                    </div>
+
+                    <div class="stat-card glass-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Cleaned Records</span>
+                            <i class="fa-solid fa-circle-check stat-icon green"></i>
+                        </div>
+                        <div class="stat-value text-green" id="kpiCleanRows">0</div>
+                        <div class="stat-subtext" id="kpiCleanSub">0 rows filtered/dropped</div>
+                    </div>
+
+                    <div class="stat-card glass-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Missing Values Fixed</span>
+                            <i class="fa-solid fa-triangle-exclamation stat-icon red"></i>
+                        </div>
+                        <div class="stat-value text-red" id="kpiNullsFixed">0</div>
+                        <div class="stat-subtext" id="kpiNullsSub">Placeholders & NaNs</div>
+                    </div>
+
+                    <div class="stat-card glass-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Duplicates Removed</span>
+                            <i class="fa-solid fa-clone stat-icon amber"></i>
+                        </div>
+                        <div class="stat-value text-amber" id="kpiDupesRemoved">0</div>
+                        <div class="stat-subtext">Exact & partial dupes</div>
+                    </div>
+                </div>
+
+                <!-- Visual Charts & Analytics Section -->
+                <div class="analytics-row">
+                    <div class="chart-card glass-card flex-1">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-chart-bar"></i> Missing Values Distribution by Column</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="nullChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card glass-card flex-1">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-chart-pie"></i> Category Distribution (Cleaned)</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Table Workspace with Tabs & View Filters -->
+                <div class="data-table-card glass-card">
+                    <div class="table-card-header">
+                        <div class="tab-controls">
+                            <button class="tab-btn active" id="tabCleaned">
+                                <i class="fa-solid fa-sparkles"></i> Cleaned Dataset Preview
+                            </button>
+                            <button class="tab-btn" id="tabRaw">
+                                <i class="fa-solid fa-database"></i> Original Raw Data
+                            </button>
+                            <button class="tab-btn" id="tabDiff">
+                                <i class="fa-solid fa-code-compare"></i> Changes & Diff View
+                            </button>
+                        </div>
+
+                        <div class="table-actions">
+                            <div class="search-box">
+                                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                                <input type="text" id="searchInput" placeholder="Filter rows...">
+                            </div>
+                            <div class="export-dropdown">
+                                <button class="btn btn-secondary" id="btnExportMenu">
+                                    <i class="fa-solid fa-download"></i> Export <i class="fa-solid fa-chevron-down"></i>
+                                </button>
+                                <div class="dropdown-content" id="exportDropdown">
+                                    <a href="#" id="exportCSV"><i class="fa-solid fa-file-csv"></i> Download Cleaned CSV</a>
+                                    <a href="#" id="exportJSON"><i class="fa-solid fa-file-code"></i> Download Cleaned JSON</a>
+                                    <a href="#" id="exportHTML"><i class="fa-solid fa-file-lines"></i> Executive Summary HTML</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scrollable Table Container -->
+                    <div class="table-wrapper" id="tableContainer">
+                        <table class="data-table" id="mainTable">
+                            <thead id="tableHeader"></thead>
+                            <tbody id="tableBody"></tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="table-footer">
+                        <span id="recordCountInfo">Showing 0 of 0 records</span>
+                        <div class="pagination-controls">
+                            <button class="page-btn" id="btnPrevPage"><i class="fa-solid fa-angle-left"></i> Previous</button>
+                            <span id="pageIndicator">Page 1 of 1</span>
+                            <button class="page-btn" id="btnNextPage">Next <i class="fa-solid fa-angle-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Audit Log Timeline Section -->
+                <div class="audit-card glass-card">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-list-check"></i> Automated Data Transformation Audit Trail</h3>
+                        <span class="badge badge-info" id="auditCountBadge">0 Transformation Events</span>
+                    </div>
+                    <div class="audit-timeline-container" id="auditTimeline">
+                        <!-- Dynamic timeline items rendered here -->
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

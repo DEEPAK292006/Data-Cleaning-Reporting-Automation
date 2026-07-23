@@ -1,0 +1,181 @@
+Transaction ID,Date,Product Name,Category,Region,Quantity,Unit Price,Customer Rating
+TRX-1001,2023/01/15,headphones,accessories,West,-5,1200.00,
+TRX-1002,2023-02-20,LAPTOP PRO 15,Office ,north,9,299.99,3.1
+TRX-1003,2023-02-20,Mechanical Keyboard,ELECTRONICS,south,9,120.50,1.1
+TRX-1004,2023.01.15,4K Monitor 27in,Office ,West,13,,3.7
+TRX-1005,2023-03-05,Mech Keyboard,Office ,east,18,120.50,4.1
+TRX-1006,2023.01.15,Headphones Pro, Accessories,south,8,850.00,
+TRX-1007,2023-04-12, Laptop Pro 15 ,accessories,North,5,299.99,
+TRX-1008,"Feb 20, 2023",usb-c hub,electronics,,19,850.00,4.7
+TRX-1009,"Feb 20, 2023",4K Monitor 27in, Accessories,NORTH ,13,25.00,3.0
+TRX-1010,2023-01-15,laptop pro 15,,North,11,49.99,2.9
+TRX-1011,"Feb 20, 2023",wireless mouse,Office ,south,2,120.50,
+TRX-1012,2023-01-15,4K Monitor 27in,Electronics,North,,120.50,4.2
+TRX-1013,2023-03-05, Wireless Mouse ,,south,4,299.99,4.6
+TRX-1003,2023-02-20,Mechanical Keyboard,ELECTRONICS,south,9,120.50,1.1
+TRX-1015,2023-05-30, Wireless Mouse ,Electronics,,15,850.00,1.7
+TRX-1016,2023-04-12,USB-C HUB,Electronics,West,11,120.50,
+TRX-1017,2023/03/05,laptop pro 15,Office ,east,14,1200.00,4.0
+TRX-1018,2023-03-05,wireless mouse,accessories,N/A,2,1200.00,4.5
+TRX-1019,05-03-2023,LAPTOP PRO 15,Electronics,North,2,299.99,4.6
+TRX-1020,20-02-2023,Noise-Cancel Headphones, Accessories,North,-5,299.99,
+TRX-1021,15-Jan-2023,4K Monitor 27in,,east,11,120.50,
+TRX-1013,2023-03-05, Wireless Mouse ,,south,4,299.99,4.6
+TRX-1023,,Wireless Mouse,ELECTRONICS,North,7,,4.8
+TRX-1024,INVALID_DATE,Noise-Cancel Headphones,,north,11,120.50,
+TRX-1025,2023-03-05,mechanical keyboard,ELECTRONICS,,16,49.99,2.3
+TRX-1026,2023-02-20,wireless mouse,Office ,N/A,13,120.50,2.2
+TRX-1027,2023-01-15,laptop pro 15, Accessories,South,15,25.00,2.1
+TRX-1028,2023/03/05,mechanical keyboard,accessories,N/A,18,850.00,1.7
+TRX-1029,2023/01/15,Mechanical Keyboard,Office ,south,20,25.00,4.5
+TRX-1030,2023-03-05,laptop pro 15,,north,11,25.00,1.6
+TRX-1008,"Feb 20, 2023",usb-c hub,electronics,,19,850.00,4.7
+TRX-1032,2023.01.15,Noise-Cancel Headphones,,N/A,17,,2.4
+TRX-1032,2023.01.15,Noise-Cancel Headphones,,N/A,17,,2.4
+TRX-1034,2023-05-30,USB-C Hub Multi,electronics,West,,120.50,1.7
+TRX-1007,2023-04-12, Laptop Pro 15 ,accessories,North,5,299.99,
+TRX-1036,15-Jan-2023,Mech Keyboard,electronics,South,15,850.00,2.4
+TRX-1037,2023/01/15,wireless mouse,Electronics,,,850.00,1.5
+TRX-1007,2023-04-12, Laptop Pro 15 ,accessories,North,5,299.99,
+TRX-1039,,LAPTOP PRO 15,Office ,east,9,25.00,4.8
+TRX-1040,2023.01.15,Mechanical Keyboard,electronics,,11,-150.00,3.2
+TRX-1041,2023-03-05,headphones,ELECTRONICS,south,-5,120.50,2.4
+TRX-1042,INVALID_DATE,laptop pro 15, Accessories,West,16,,2.8
+TRX-1043,INVALID_DATE,USB-C Hub Multi,ELECTRONICS,NORTH ,10,49.99,2.4
+TRX-1044,20-02-2023,Wireless Mouse,Electronics,,13,,
+TRX-1045,2023-05-30,MONITOR 27,,NORTH ,5,49.99,3.1
+TRX-1017,2023/03/05,laptop pro 15,Office ,east,14,1200.00,4.0
+TRX-1047,,Noise-Cancel Headphones, Accessories,South,8,,1.8
+TRX-1048,2023-05-30,4k monitor 27in,accessories,,15,,4.3
+TRX-1049,2023-05-30,MONITOR 27,,,13,1200.00,1.2
+TRX-1050,INVALID_DATE,USB-C Hub Multi,accessories,north,-5,,3.4
+TRX-1051,2023.01.15,Mechanical Keyboard,ELECTRONICS,NORTH ,11,850.00,2.7
+TRX-1052,20-02-2023,4k monitor 27in,electronics,,3,49.99,2.6
+TRX-1053,2023-04-12,4K Monitor 27in,ELECTRONICS,south,7,1200.00,1.4
+TRX-1054,2023-05-30,USB-C HUB,,east,12,1200.00,4.0
+TRX-1011,"Feb 20, 2023",wireless mouse,Office ,south,2,120.50,
+TRX-1056,,4K Monitor 27in,accessories,NORTH ,13,850.00,1.2
+TRX-1057,2023-04-12,wireless mouse, Accessories,NORTH ,17,120.50,2.7
+TRX-1017,2023/03/05,laptop pro 15,Office ,east,14,1200.00,4.0
+TRX-1059,,USB-C Hub Multi,Electronics,N/A,13,120.50,1.3
+TRX-1060,20-02-2023,Mechanical Keyboard,,south,18,850.00,2.2
+TRX-1061,2023/01/15,Noise-Cancel Headphones,ELECTRONICS,east,12,25.00,3.7
+TRX-1062,2023-05-30, Wireless Mouse ,,north,18,,3.1
+TRX-1063,05-03-2023, Laptop Pro 15 ,,NORTH ,5,850.00,4.3
+TRX-1064,2023-01-15, Laptop Pro 15 ,,north,15,49.99,2.9
+TRX-1034,2023-05-30,USB-C Hub Multi,electronics,West,,120.50,1.7
+TRX-1066,2023/03/05, Laptop Pro 15 ,electronics,south,1,1200.00,2.1
+TRX-1067,"Feb 20, 2023",headphones,,south,1,120.50,2.8
+TRX-1013,2023-03-05, Wireless Mouse ,,south,4,299.99,4.6
+TRX-1021,15-Jan-2023,4K Monitor 27in,,east,11,120.50,
+TRX-1070,2023-04-12, Laptop Pro 15 ,Office ,North,1,25.00,4.3
+TRX-1071,"Feb 20, 2023",MONITOR 27,accessories,south,-5,850.00,4.3
+TRX-1072,2023/01/15,headphones,electronics,,19,25.00,4.8
+TRX-1073,05-03-2023,Mech Keyboard,Office ,N/A,13,299.99,2.0
+TRX-1074,,headphones,ELECTRONICS,NORTH ,-5,299.99,2.8
+TRX-1075,2023-02-20,USB-C Hub Multi,electronics,North,11,25.00,
+TRX-1076,2023-03-05,Mech Keyboard, Accessories,north,,1200.00,2.7
+TRX-1077,15-Jan-2023,Mech Keyboard,Office ,east,15,-150.00,
+TRX-1078,2023.01.15,Mechanical Keyboard,,South,11,,3.6
+TRX-1079,15-Jan-2023,4K Monitor 27in,,NORTH ,5,49.99,1.9
+TRX-1080,15-Jan-2023,LAPTOP PRO 15, Accessories,N/A,6,25.00,4.1
+TRX-1081,05-03-2023,Headphones Pro,Office ,east,16,299.99,2.8
+TRX-1082,INVALID_DATE,Mech Keyboard,Office ,north,6,,4.2
+TRX-1083,"Feb 20, 2023",wireless mouse,,West,10,299.99,4.6
+TRX-1023,,Wireless Mouse,ELECTRONICS,North,7,,4.8
+TRX-1085,2023/01/15,Headphones Pro,,N/A,3,850.00,3.9
+TRX-1086,, Wireless Mouse ,accessories,NORTH ,9999,850.00,2.6
+TRX-1087,20-02-2023, Wireless Mouse ,Office ,West,,1200.00,1.3
+TRX-1088,,wireless mouse,accessories,West,10,,4.9
+TRX-1089,2023-02-20,Wireless Mouse,,east,9999,25.00,
+TRX-1090,2023-02-20,usb-c hub,Office ,West,4,25.00,3.2
+TRX-1091,2023/01/15,4k monitor 27in,,NORTH ,19,850.00,3.5
+TRX-1043,INVALID_DATE,USB-C Hub Multi,ELECTRONICS,NORTH ,10,49.99,2.4
+TRX-1093,,Noise-Cancel Headphones,,,8,299.99,3.9
+TRX-1094,2023/01/15,laptop pro 15,ELECTRONICS,,15,49.99,
+TRX-1095,2023-02-20, Wireless Mouse ,ELECTRONICS,South,4,850.00,1.2
+TRX-1096,2023/03/05,LAPTOP PRO 15,accessories,,15,299.99,3.9
+TRX-1097,2023-05-30,LAPTOP PRO 15,,North,11,120.50,1.6
+TRX-1098,2023-05-30,mechanical keyboard,Electronics,N/A,5,120.50,
+TRX-1099,2023-01-15,Noise-Cancel Headphones,accessories,south,14,120.50,2.8
+TRX-1100,2023-02-20,usb-c hub,,N/A,2,299.99,1.9
+TRX-1047,,Noise-Cancel Headphones, Accessories,South,8,,1.8
+TRX-1102,2023-01-15,mechanical keyboard,accessories,NORTH ,9,1200.00,2.6
+TRX-1103,,4K Monitor 27in,Electronics,east,,850.00,1.9
+TRX-1104,05-03-2023,usb-c hub,ELECTRONICS,NORTH ,9,299.99,2.8
+TRX-1105,2023/01/15,4K Monitor 27in,accessories,N/A,12,850.00,3.8
+TRX-1106,05-03-2023,Wireless Mouse,,West,19,1200.00,2.0
+TRX-1107,20-02-2023,4k monitor 27in,ELECTRONICS,North,12,-150.00,3.8
+TRX-1108,05-03-2023,USB-C Hub Multi,,south,2,25.00,3.5
+TRX-1109,05-03-2023,Mech Keyboard,accessories,NORTH ,1,1200.00,1.3
+TRX-1110,15-Jan-2023,LAPTOP PRO 15,,West,,25.00,2.2
+TRX-1111,2023/01/15,mechanical keyboard,electronics,N/A,7,49.99,3.7
+TRX-1112,2023.01.15,Wireless Mouse,Electronics,South,7,,4.1
+TRX-1113,2023/03/05,Noise-Cancel Headphones,Office ,north,2,-150.00,2.0
+TRX-1052,20-02-2023,4k monitor 27in,electronics,,3,49.99,2.6
+TRX-1115,2023-03-05,4k monitor 27in,Office ,West,,850.00,4.1
+TRX-1116,2023-04-12,Wireless Mouse,,North,7,,1.1
+TRX-1117,15-Jan-2023,4k monitor 27in,accessories,North,10,25.00,1.9
+TRX-1113,2023/03/05,Noise-Cancel Headphones,Office ,north,2,-150.00,2.0
+TRX-1119,INVALID_DATE,4k monitor 27in,ELECTRONICS,east,6,1200.00,3.2
+TRX-1120,2023/01/15,laptop pro 15,ELECTRONICS,West,15,120.50,4.7
+TRX-1049,2023-05-30,MONITOR 27,,,13,1200.00,1.2
+TRX-1122,2023.01.15,USB-C Hub Multi,Electronics,West,5,1200.00,3.5
+TRX-1123,15-Jan-2023,Wireless Mouse,,south,9,49.99,4.6
+TRX-1124,05-03-2023,Mechanical Keyboard,Electronics,east,18,25.00,1.6
+TRX-1125,2023-04-12,USB-C Hub Multi,electronics,NORTH ,-5,120.50,3.0
+TRX-1008,"Feb 20, 2023",usb-c hub,electronics,,19,850.00,4.7
+TRX-1127,,usb-c hub,,NORTH ,-5,,2.0
+TRX-1128,,usb-c hub, Accessories,South,19,120.50,3.5
+TRX-1129,20-02-2023,Mech Keyboard, Accessories,north,,850.00,4.4
+TRX-1007,2023-04-12, Laptop Pro 15 ,accessories,North,5,299.99,
+TRX-1131,20-02-2023,LAPTOP PRO 15,electronics,North,8,299.99,1.5
+TRX-1132,2023/03/05,headphones,Office ,North,9,1200.00,4.4
+TRX-1133,2023/01/15, Laptop Pro 15 ,,N/A,15,299.99,
+TRX-1134,,USB-C HUB,accessories,south,9,850.00,2.6
+TRX-1135,2023-04-12,USB-C Hub Multi,ELECTRONICS,east,4,25.00,2.5
+TRX-1136,2023-02-20,usb-c hub,,north,14,49.99,4.5
+TRX-1137,,LAPTOP PRO 15,ELECTRONICS,,15,850.00,1.2
+TRX-1138,05-03-2023,Mech Keyboard,,West,6,850.00,3.9
+TRX-1139,2023-04-12,USB-C HUB,ELECTRONICS,NORTH ,19,850.00,3.8
+TRX-1140,INVALID_DATE, Wireless Mouse ,Office ,south,20,25.00,3.0
+TRX-1141,2023-03-05,MONITOR 27,ELECTRONICS,south,18,,1.2
+TRX-1142,,laptop pro 15,Electronics,north,3,120.50,2.3
+TRX-1143,2023-05-30,Noise-Cancel Headphones,Electronics,West,5,25.00,3.1
+TRX-1144,2023-02-20,laptop pro 15,Electronics,North,19,25.00,1.0
+TRX-1145,2023/01/15,USB-C Hub Multi,Office ,NORTH ,6,850.00,
+TRX-1146,2023/01/15,4K Monitor 27in,electronics,,11,25.00,3.9
+TRX-1147,2023.01.15,Mech Keyboard,,West,3,299.99,
+TRX-1148,,MONITOR 27, Accessories,N/A,18,,1.6
+TRX-1149,"Feb 20, 2023",4k monitor 27in,,North,15,49.99,4.6
+TRX-1150,15-Jan-2023,laptop pro 15,accessories,,,1200.00,3.0
+TRX-1151,2023/01/15,usb-c hub,ELECTRONICS,N/A,2,49.99,3.8
+TRX-1152,,Mech Keyboard,ELECTRONICS,North,6,49.99,4.1
+TRX-1153,,Mech Keyboard,,south,2,1200.00,4.4
+TRX-1154,2023-03-05,mechanical keyboard,,north,16,25.00,1.7
+TRX-1155,2023.01.15,Wireless Mouse,electronics,N/A,3,299.99,
+TRX-1156,2023-01-15,USB-C HUB, Accessories,north,12,120.50,3.0
+TRX-1157,2023/01/15,Noise-Cancel Headphones, Accessories,NORTH ,17,850.00,3.0
+TRX-1158,"Feb 20, 2023",Noise-Cancel Headphones,Electronics,N/A,6,25.00,4.6
+TRX-1159,2023.01.15,4K Monitor 27in,Electronics,South,20,850.00,4.1
+TRX-1160,2023-03-05, Wireless Mouse ,accessories,east,4,1200.00,2.3
+TRX-1161,2023-04-12,usb-c hub,accessories,,20,25.00,2.3
+TRX-1162,2023/03/05,usb-c hub,Office ,North,3,120.50,1.4
+TRX-1095,2023-02-20, Wireless Mouse ,ELECTRONICS,South,4,850.00,1.2
+TRX-1164,,laptop pro 15,,South,18,1200.00,
+TRX-1165,15-Jan-2023, Wireless Mouse ,ELECTRONICS,South,11,-150.00,1.0
+TRX-1166,INVALID_DATE,wireless mouse,accessories,West,17,850.00,2.0
+TRX-1167,,Noise-Cancel Headphones,Office ,West,1,299.99,4.9
+TRX-1168,,Wireless Mouse,electronics,NORTH ,15,299.99,2.4
+TRX-1169,2023-01-15,laptop pro 15, Accessories,West,,850.00,4.9
+TRX-1170,2023/03/05,4K Monitor 27in,ELECTRONICS,,20,25.00,2.3
+TRX-1171,2023-02-20,USB-C HUB, Accessories,South,4,1200.00,2.7
+TRX-1172,20-02-2023, Laptop Pro 15 ,accessories,West,12,49.99,3.3
+TRX-1173,INVALID_DATE,usb-c hub,Office ,north,5,1200.00,2.5
+TRX-1174,2023-05-30,Wireless Mouse,accessories,N/A,13,25.00,3.6
+TRX-1175,05-03-2023,Noise-Cancel Headphones, Accessories,South,12,,3.6
+TRX-1176,2023-02-20,Noise-Cancel Headphones,ELECTRONICS,North,7,850.00,2.7
+TRX-1177,2023/01/15,USB-C HUB,accessories,NORTH ,7,25.00,5.0
+TRX-1095,2023-02-20, Wireless Mouse ,ELECTRONICS,South,4,850.00,1.2
+TRX-1007,2023-04-12, Laptop Pro 15 ,accessories,North,5,299.99,
+TRX-1180,,mechanical keyboard,,,20,49.99,4.7
